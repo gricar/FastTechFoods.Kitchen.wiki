@@ -1,19 +1,16 @@
 ## Inicializar os serviços dependentes
 
 ### Rede compartilhada
-
 ```
 docker network create fasttechfoods-network
 ```
 
 ### Mensageria
-
 ```
 docker run -d --name fasttechfoods-rabbitmq --hostname messagebroker --network fasttechfoods-network -p 5672:5672 -p 15672:15672 rabbitmq:management-alpine
 ```
 
 ### Banco de dados
-
 ```
 docker run --name fasttechfoods-kitchen-mongodb `
            --hostname mongodb `
@@ -38,9 +35,13 @@ docker run --name fasttechfoods-mongo-express `
 ### Micro serviço
 
 ### Build
-
 ```
 docker build -t gricardo10/fasttechfoods/kitchen-api -f .\src\Kitchen.Api\Dockerfile .
+```
+
+### Push (Kubernetes only)
+```
+docker push gricardo10/fasttechfoods-ordering-api
 ```
 
 ### Run
