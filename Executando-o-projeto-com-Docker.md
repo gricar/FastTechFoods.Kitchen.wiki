@@ -36,12 +36,12 @@ docker run --name fasttechfoods-mongo-express `
 
 ### Build
 ```
-docker build -t gricardo10/fasttechfoods/kitchen-api -f .\src\Kitchen.Api\Dockerfile .
+docker build -t gricardo10/fasttechfoods-kitchen-api -f .\src\Kitchen.Api\Dockerfile .
 ```
 
 ### Push (Kubernetes only)
 ```
-docker push gricardo10/fasttechfoods-ordering-api
+docker push gricardo10/fasttechfoods-kitchen-api
 ```
 
 ### Run
@@ -53,5 +53,5 @@ docker run --name fasttechfoods-kitchen-api `
            -e "ConnectionStrings__MongoDb=mongodb://mongodb:27017" `
            -e "ConnectionStrings__RabbitMq=amqp://messagebroker:5672" `
            -d `
-           gricardo10/fasttechfoods/kitchen-api
+           gricardo10/fasttechfoods-kitchen-api
 ```
